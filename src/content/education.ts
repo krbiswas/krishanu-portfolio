@@ -1,7 +1,7 @@
 export const education = [
   {
     school: "Bachelor of Science, Nanoscience and Technology",
-    period: "Undergraduate",
+    period: "Graduated",
     detail:
       "Research-oriented coursework involving data analysis, laboratory work, technical documentation, and presentations — a foundation in structured, evidence-based thinking.",
   },
