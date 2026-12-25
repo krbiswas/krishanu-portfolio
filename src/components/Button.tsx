@@ -21,12 +21,17 @@ export function Button({
   children,
   variant = "primary",
   external,
+  prefetch,
   ...rest
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
   external?: boolean;
+  /** Pass false for links to a non-page asset (e.g. a PDF) — Next's default
+   * prefetch assumes every Link target is an app route and 404s quietly in
+   * the console otherwise. */
+  prefetch?: boolean;
 } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const classes = `${base} ${variants[variant]}`;
   if (external) {
@@ -43,7 +48,7 @@ export function Button({
     );
   }
   return (
-    <Link href={href} className={classes} {...rest}>
+    <Link href={href} prefetch={prefetch} className={classes} {...rest}>
       <Content>{children}</Content>
     </Link>
   );

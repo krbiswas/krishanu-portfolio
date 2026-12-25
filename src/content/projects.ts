@@ -28,6 +28,8 @@ export const categories = [
   "Enterprise Implementation",
   "Migration & Content Operations",
   "Automation & Quality Engineering",
+  "Data & Analytics",
+  "AI & Innovation",
 ] as const;
 
 export const projects: Project[] = [
@@ -105,7 +107,7 @@ export const projects: Project[] = [
       "A working, checkpointed pipeline that has been run against real migration content, producing structured, reviewable output instead of ad hoc manual notes. The read-only safety guard and the granular status model were both deliberate responses to real risks (accidentally changing live platform data, and collapsing meaningfully different failure modes into one generic \"failed\" bucket).",
     limitations:
       "No measured time-savings figure is published here, because none has been independently verified against a manual baseline. The client account this has been used on is withheld pending disclosure approval — what's described here is the tool's real, verifiable engineering, not a specific client engagement.",
-    relatedSlugs: ["migration-mapping-templates", "ai-roleplay-export-validation-pipeline"],
+    relatedSlugs: ["migration-mapping-templates", "ai-roleplay-export-validation-pipeline", "learning-analytics-dashboard-engineering"],
   },
   {
     slug: "ai-roleplay-export-validation-pipeline",
@@ -131,7 +133,7 @@ export const projects: Project[] = [
       "Run end-to-end against a live, real configuration — not just tested against a mock — completing extraction through validation in under 20 seconds of active extraction time after a one-time manual login. That real run caught an actual configuration change (a newly added reviewer) that a prior manual extraction had missed, and surfaced two genuine bugs in the extraction logic, both found, root-caused, and fixed with the fix documented alongside the bug.",
     limitations:
       "One configuration screen (due-date and email-trigger settings) isn't parsed yet — documented as a known gap rather than silently skipped. One field (the roleplay's display name, in certain URL entry points) currently needs a one-line manual correction after extraction. The specific client and subject matter this was built and proven against are withheld pending disclosure approval.",
-    relatedSlugs: ["migration-discovery-qa-automation"],
+    relatedSlugs: ["migration-discovery-qa-automation", "ai-training-content-generator"],
   },
   {
     slug: "migration-mapping-templates",
@@ -155,6 +157,57 @@ export const projects: Project[] = [
     limitations:
       "No formal time-savings measurement exists for this; the benefit described here is the structural/process improvement itself, not a quantified efficiency gain.",
     relatedSlugs: ["enterprise-automotive-lms-migration", "knowledge-anywhere-migration", "migration-discovery-qa-automation"],
+  },
+  {
+    slug: "learning-analytics-dashboard-engineering",
+    title: "Embedded BI Dashboard Engineering & Data QA",
+    category: "Data & Analytics",
+    ownership: "Built",
+    status: "Completed",
+    summary:
+      "Built manager- and learner-level analytics reports inside an embedded BI platform, replicating native reporting functionality with hierarchy-aware logic, then QA'd them widget by widget against real data — finding and fixing six concrete defects along the way.",
+    problem:
+      "A platform's built-in team analytics didn't cover every reporting need a customer had — manager-level rollups, hierarchy-scoped certificate and completion tracking, and custom KPI logic the native views don't expose. Building that as custom report configurations means working entirely in a formula editor with its own aggregation rules, pre-aggregated fields, and sharp edges that fail silently if you're not careful.",
+    role: "Built two custom hierarchy-based reports end to end and QA'd them systematically; also contributed formula-level debugging and data-quality analysis on a related large-scale program dashboard owned by a colleague.",
+    approach: [
+      "Replicated a platform's native \"team analytics\" views as custom report configurations, scoped to a manager's full reporting hierarchy rather than a single team",
+      "Wrote and debugged multi-pass aggregation formulas (filtered counts, distinct-vs-row counts, date-difference logic) in a platform whose formula editor gives no stack trace — only a generic syntax error or a silently wrong number",
+      "Built a repeatable QA methodology rather than spot-checking: a running total check per widget, a distribution pivot to see every real value a field takes, a raw-row export cross-checked by hand in a spreadsheet, and cross-widget consistency checks between related totals",
+      "Used that methodology to find and fix six real defects before sign-off — including a table silently dropping rows, certificate tiles that weren't actually hierarchy-scoped, and a date window that was frozen instead of rolling",
+      "Investigated and documented underlying data-quality issues (fields that are 90%+ blank, a completion-percentage field that can't be summed without double-counting, manager-hierarchy records that conflict with themselves) so reporting logic was built around what the data actually supports, not what it was assumed to support",
+      "Used AI-assisted browser automation to drive the repetitive parts of dashboard construction (clicking fields into formulas, applying consistent formatting across many widgets) while keeping every formula and QA judgment call manual and verified",
+    ],
+    tools: ["Embedded BI / Sisense-based reporting", "Formula & expression debugging", "Data quality validation", "Excel cross-checks"],
+    outcome:
+      "Two hierarchy-aware reports shipped and QA'd, with a documented, repeatable validation methodology (not just a one-time check) and a written catalog of data-quality findings for whoever builds the next report on this data. On the related program dashboard, contributed formula fixes and a written findings log that corrected a reporting error of roughly 50% (an \"on-time completion\" formula that silently excluded records with a future due date).",
+    limitations:
+      "The larger program dashboard this work also fed into is owned by a colleague, not solely by me — my contribution there was formula-level debugging and data-quality analysis, not end-to-end ownership. No customer name or program name is published here pending disclosure approval. One known discrepancy (a hierarchy-scoped count intentionally differing from the platform's unscoped native number) remains flagged as expected behavior, not a bug.",
+    relatedSlugs: ["migration-discovery-qa-automation"],
+  },
+  {
+    slug: "ai-training-content-generator",
+    title: "AI-Assisted Training Content Generator",
+    category: "AI & Innovation",
+    ownership: "Built",
+    status: "Completed",
+    summary:
+      "A reusable, AI-driven process that builds structured training modules teaching admins how to configure a platform's own module types — generated from official documentation each time, not hardcoded, and proven across five different module types.",
+    problem:
+      "Writing a good training module that walks someone through configuring a complex platform feature is slow, and doing it for every feature the platform has multiplies that cost. A faster process risks shipping content with subtle, easy-to-miss defects — like a question and its grading guidance quietly measuring two different things.",
+    role: "Designed and built the process (as a reusable, documented Claude Code skill) and used it to produce real training drafts.",
+    approach: [
+      "Built a repeatable six-phase process: research the target feature from official documentation, design a scenario and persona, build the module live via browser automation, author evaluation criteria, leave remaining settings at sensible defaults, then verify",
+      "Made the process discover each module type's specific fields from documentation at run time instead of hardcoding them, so it generalizes to a platform feature released after the process was built",
+      "Applied it to five different module types in one real training series, producing unpublished draft modules each time",
+      "Documented every real defect the process has caused when shortcut — an AI-generated grading rubric that didn't match its own question, a form field that silently appended typed text to a hidden default, an autocomplete dropdown that swapped a question for an unrelated one while its guidance text still looked correct underneath — and turned each into a mandatory verification step rather than an optional one",
+      "Built a companion QA pass that specifically checks every evaluation criterion has a matching, learner-visible task in the brief — the one consistency check most manual reviews skip",
+    ],
+    tools: ["Claude Code (custom skill)", "Browser automation", "AI-assisted content generation"],
+    outcome:
+      "Five real, working training drafts produced across different module types using the same documented process, with every known failure mode from real runs captured as a mandatory check rather than lost knowledge from one session to the next.",
+    limitations:
+      "All drafts remain unpublished pending review — this describes a content-generation process and its proven defect catalog, not a measured adoption or completion outcome. The specific platform, series name, and organization are withheld pending disclosure approval.",
+    relatedSlugs: ["ai-roleplay-export-validation-pipeline"],
   },
 ];
 

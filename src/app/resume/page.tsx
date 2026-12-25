@@ -23,7 +23,7 @@ export default function ResumePage() {
             </h1>
             <p className="mt-2 text-[var(--ink-muted)]">{profile.shortTitle}</p>
           </div>
-          <Button href="/resume.pdf" external>
+          <Button href="/resume.pdf" prefetch={false}>
             Download PDF
           </Button>
         </div>

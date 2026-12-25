@@ -22,6 +22,8 @@ export const experience: ExperienceEntry[] = [
       "Worked within Content Center workflows for structured content delivery",
       "Wrote SOPs and playbook documentation to standardize recurring migration and support tasks",
       "Explored and applied automation-assisted approaches to reduce repetitive manual migration work",
+      "Built and QA'd embedded BI reports (manager- and learner-level analytics), including formula-level debugging and data-quality investigation",
+      "Built a reusable, AI-assisted process for generating admin-training content, applied across multiple module types",
       "Coordinated with customer stakeholders and internal teams to keep delivery on track",
     ],
   },

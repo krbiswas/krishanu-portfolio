@@ -33,4 +33,8 @@ export const credibilityPillars = [
     label: "Automation-Assisted Delivery",
     detail: "Internal tooling to reduce manual, repetitive migration work",
   },
+  {
+    label: "Data & Analytics Engineering",
+    detail: "Embedded BI dashboards, formula debugging, data-quality QA",
+  },
 ] as const;

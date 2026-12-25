@@ -16,6 +16,10 @@ export const skillGroups = [
     items: ["Playwright Browser Automation", "Python", "TypeScript / Node.js", "AI-Assisted Tooling", "SQL (Foundational)"],
   },
   {
+    group: "Data & Analytics",
+    items: ["Embedded BI / Sisense-based Reporting", "Formula & Expression Debugging", "Data Quality Validation"],
+  },
+  {
     group: "Digital & Marketing",
     items: ["WordPress", "SEO", "Content Operations", "Digital Marketing"],
   },

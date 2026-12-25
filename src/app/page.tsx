@@ -12,7 +12,7 @@ import { experience } from "@/content/experience";
 const featuredSlugs = [
   "enterprise-automotive-lms-migration",
   "migration-discovery-qa-automation",
-  "ai-roleplay-export-validation-pipeline",
+  "learning-analytics-dashboard-engineering",
 ];
 
 export default function Home() {
@@ -51,7 +51,7 @@ export default function Home() {
       <Section className="py-10 sm:py-12">
         <MotionReveal>
           <GlassSurface className="p-6 sm:p-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {credibilityPillars.map((pillar) => (
                 <div key={pillar.label}>
                   <p className="text-sm font-medium text-[var(--ink)]">{pillar.label}</p>
